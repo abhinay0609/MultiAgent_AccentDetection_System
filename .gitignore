@@ -1,0 +1,59 @@
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+*.so
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Editors
+.vscode/
+.idea/
+
+# Runtime data
+data/jobs/*
+!data/jobs/.gitkeep
+
+data/test_samples/*
+!data/test_samples/.gitkeep
+
+# Logs
+logs/*
+!logs/.gitkeep
+*.log
+
+# Models
+models/*
+!models/.gitkeep
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.keras
+*.onnx
+*.pkl
+*.joblib
+*.safetensors
+
+# Reports
+reports/*
+!reports/.gitkeep
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini

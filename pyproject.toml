@@ -1,0 +1,20 @@
+[project]
+name = "multi-agent-accent-detection-system"
+version = "0.1.0"
+description = "Agentic AI system for explainable English accent analysis"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "yt-dlp[default,deno]==2026.12.6",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-v"
+markers = [
+    "integration: tests using real files, tools, models, or APIs",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
