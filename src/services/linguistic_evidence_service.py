@@ -1,6 +1,5 @@
 """Gemini-backed linguistic evidence service for Agent 3."""
 
-from google import genai
 from google.genai import types
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -11,6 +10,7 @@ from src.schemas.evidence import (
     LinguisticObservation,
 )
 from src.schemas.transcription import TranscriptionResult
+from src.services.llm_service import LLMService
 
 
 class LinguisticEvidenceServiceError(RuntimeError):
@@ -68,38 +68,28 @@ class LinguisticEvidenceService:
         self,
         *,
         settings: Settings | None = None,
+        llm_service: LLMService | None = None,
         client=None,
     ) -> None:
-        self.settings = settings or get_settings()
-
-        self.model_name = getattr(
-            self.settings,
-            "gemini_model",
-            "gemini-2.5-flash",
-        )
-
-        self.enabled = getattr(
-            self.settings,
-            "enable_gemini_linguistic_analysis",
-            True,
-        )
-
-        api_key = getattr(
-            self.settings,
-            "gemini_api_key",
-            None,
-        )
-
-        self.client = client
-
-        if (
-            self.enabled
-            and self.client is None
-            and api_key
-        ):
-            self.client = genai.Client(
-                api_key=api_key
+        if llm_service is not None and client is not None:
+            raise ValueError(
+                "Provide either llm_service or client, not both."
             )
+        self.settings = (
+            settings
+            or (
+                llm_service.settings
+                if llm_service is not None
+                else get_settings()
+            )
+        )
+        self.llm_service = llm_service or LLMService(
+            settings=self.settings,
+            client=client,
+        )
+        self.model_name = self.llm_service.model_name
+        self.enabled = self.llm_service.enabled
+        self.client = self.llm_service.client
 
     def analyze(
         self,

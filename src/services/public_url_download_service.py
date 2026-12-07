@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -108,7 +109,6 @@ class PublicURLDownloadService:
             "format": "bestaudio",
             "outtmpl": str(output_template),
             "noplaylist": True,
-            "max_downloads": 1,
             "max_filesize": self.settings.max_file_size_bytes,
             "match_filter": self._match_video_limits,
             "socket_timeout": (
@@ -129,6 +129,9 @@ class PublicURLDownloadService:
                 }
             ],
         }
+        if sys.platform == "win32":
+            # Use Windows' trusted roots, including managed proxy certificates.
+            options["compat_opts"] = ["no-certifi"]
         if self.cookies_from_browser:
             options["cookiesfrombrowser"] = (
                 self.cookies_from_browser,

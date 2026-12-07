@@ -1,15 +1,21 @@
-"""Shared workflow-state skeleton for future LangGraph orchestration."""
+"""Typed state carried across the LangGraph workflow."""
 
 from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from src.schemas.classification import AccentClassificationResult
 from src.schemas.common import (
     ErrorDetail,
     JobMetadata,
     WarningDetail,
     utc_now,
 )
+from src.schemas.evidence import SpeechEvidenceResult
+from src.schemas.media import MediaProcessingRequest, MediaProcessingResult
+from src.schemas.report import ReportResult
+from src.schemas.transcription import TranscriptionResult
+from src.schemas.validation import ValidationResult
 
 
 class AccentAnalysisState(BaseModel):
@@ -24,15 +30,16 @@ class AccentAnalysisState(BaseModel):
         default_factory=JobMetadata,
     )
 
+    media_request: MediaProcessingRequest | None = None
     input_source: str | None = None
     input_type: str | None = None
 
-    media_result: dict[str, Any] | None = None
-    transcription_result: dict[str, Any] | None = None
-    evidence_result: dict[str, Any] | None = None
-    classification_result: dict[str, Any] | None = None
-    validation_result: dict[str, Any] | None = None
-    report_result: dict[str, Any] | None = None
+    media_result: MediaProcessingResult | None = None
+    transcription_result: TranscriptionResult | None = None
+    evidence_result: SpeechEvidenceResult | None = None
+    classification_result: AccentClassificationResult | None = None
+    validation_result: ValidationResult | None = None
+    report_result: ReportResult | None = None
 
     warnings: list[WarningDetail] = Field(
         default_factory=list,

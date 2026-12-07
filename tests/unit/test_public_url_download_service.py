@@ -1,3 +1,4 @@
+import sys
 from pathlib import Path
 
 import pytest
@@ -77,7 +78,9 @@ def test_download_youtube_audio(
     assert result.uploader == "Sample channel"
     assert options_seen["noplaylist"] is True
     assert options_seen["format"] == "bestaudio"
-    assert options_seen["max_downloads"] == 1
+    assert "max_downloads" not in options_seen
+    if sys.platform == "win32":
+        assert options_seen["compat_opts"] == ["no-certifi"]
     assert options_seen["postprocessors"][0]["preferredcodec"] == "mp3"
     assert options_seen["cookiesfrombrowser"] == ("edge",)
 
